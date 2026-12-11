@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --dot-color: #d0d5dd;
+    --visor-color: #006d3a;
+  }
+
+  .dark {
+    --dot-color: #2e333e;
+    --visor-color: #1ce783;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Orthogonal Dot Matrix */
+.bg-dot-matrix {
+  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Technical Visor: Corner Brackets */
+.tech-visor {
+  position: relative;
+}
+
+.tech-visor::before,
+.tech-visor::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--visor-color);
+  border-style: solid;
+  pointer-events: none;
+  transition: width 120ms ease-out, height 120ms ease-out, border-color 150ms ease-out;
+}
+
+.tech-visor::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.tech-visor::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.tech-visor:hover::before,
+.tech-visor:hover::after {
+  width: 18px;
+  height: 18px;
+}
+
+/* Hexagonal clip path for optional photo avatar */
+.clip-hex {
+  clip-path: polygon(50% 2%, 94% 26%, 94% 74%, 50% 98%, 6% 74%, 6% 26%);
+}
+
+/* Hexagonal Seal animations */
+.hex-inner {
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center;
+}
+
+.hex-interactive:hover .hex-inner {
+  transform: rotate(30deg);
+}
+
+@media print {
+  @page workshop-slide {
+    size: 1366px 768px;
+    margin: 0;
+  }
+
+  @page workshop-proposal {
+    size: 210mm 297mm;
+    margin: 0;
+    background: #181b22;
+  }
+
+  @page workshop-proposal-light {
+    size: 210mm 297mm;
+    margin: 0;
+    background: #ffffff;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #181b22 !important;
+    color: #e2e2e9 !important;
+    margin: 0 !important;
+  }
+
+  html:not(.dark) body {
+    background: #f9f9ff !important;
+    color: #1a1c21 !important;
+  }
+
+  html:has(.workshop-printable-deck) body {
+    page: workshop-slide;
+    background: #181b22 !important;
+    color: #e2e2e9 !important;
+  }
+
+  .brand-manual-shell,
+  .brand-manual-printable {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .workshop-interactive-shell {
+    display: none !important;
+  }
+
+  .workshop-printable-deck {
+    display: block !important;
+    width: 1366px !important;
+    background: #181b22 !important;
+    color: #e2e2e9 !important;
+  }
+
+  .workshop-printable-deck > section {
+    page: workshop-slide;
+    width: 1366px !important;
+    height: 768px !important;
+  }
+
+  .workshop-printable-deck [style*="opacity: 0"],
+  .workshop-printable-deck [style*="opacity:0"] {
+    opacity: 1 !important;
+  }
+
+  html:has(.workshop-proposal-printable) {
+    background: #181b22 !important;
+  }
+
+  html:has(.workshop-proposal-printable[data-proposal-theme="light"]) {
+    background: #ffffff !important;
+  }
+
+  html:has(.workshop-proposal-printable) body {
+    page: workshop-proposal;
+    background: #181b22 !important;
+    color: #e2e2e9 !important;
+    min-height: 100vh !important;
+  }
+
+  html:has(.workshop-proposal-printable[data-proposal-theme="light"]) body {
+    page: workshop-proposal-light;
+    background: #ffffff !important;
+    color: #1a1c21 !important;
+  }
+
+  .workshop-proposal-printable {
+    min-height: 100vh !important;
+    background: #181b22 !important;
+  }
+
+  .workshop-proposal-printable[data-proposal-theme="light"] {
+    background: #ffffff !important;
+  }
+
+  .workshop-proposal-sheet {
+    width: 210mm !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .workshop-proposal-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .workshop-proposal-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .proposal-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .proposal-section-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .proposal-cover-page {
+    height: 100%;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}

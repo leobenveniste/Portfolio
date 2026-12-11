@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <polygon points="96,8 174,52 174,140 96,184 18,140 18,52" fill="#20242D" stroke="#1CE783" stroke-width="6" />
+  <polygon points="96,24 160,60 160,132 96,168 32,132 32,60" stroke="#3B4A3E" stroke-width="2" />
+  <rect x="91" y="3" width="10" height="10" fill="#1CE783" />
+  <rect x="91" y="179" width="10" height="10" fill="#1CE783" />
+  <text x="96" y="114" text-anchor="middle" fill="#E2E2E9" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="60" letter-spacing="-2">LB<tspan fill="#1CE783">.</tspan></text>
+</svg>

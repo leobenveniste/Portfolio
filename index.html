@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>LB</title>
+    <meta
+      name="description"
+      content="Portfolio de Leo Benveniste (Leonardo Benveniste). Diseño productos digitales, sistemas UI e interfaces potenciadas por IA desde Buenos Aires hacia el mundo."
+    />
+    <meta property="og:title" content="Leo Benveniste — Product Owner · Senior Frontend · UI/UX & AI" />
+    <meta
+      property="og:description"
+      content="Más de 10 años uniendo estrategia de producto, diseño UI/UX e ingeniería frontend en React, TypeScript e interfaces potenciadas por IA."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('lb_theme');
+          if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+          var savedLang = localStorage.getItem('lb_lang');
+          if (savedLang === 'en' || savedLang === 'es') {
+            document.documentElement.lang = savedLang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-brand-neon selection:text-light-on-primary-container transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
