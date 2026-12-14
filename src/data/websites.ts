@@ -2,6 +2,7 @@ export type WebsiteStatus =
   | 'selected'
   | 'building'
   | 'demo_ready'
+  | 'first_contact'
   | 'contacted'
   | 'negotiating'
   | 'sold'
@@ -22,6 +23,7 @@ export const WEBSITE_STATUS_LIST: WebsiteStatus[] = [
   'selected',
   'building',
   'demo_ready',
+  'first_contact',
   'contacted',
   'negotiating',
   'sold',
@@ -55,6 +57,12 @@ export const WEBSITE_STATUS_META: Record<
     accent: '#06b6d4',
     accentSoft: 'rgba(6, 182, 212, 0.14)',
     border: 'rgba(6, 182, 212, 0.45)',
+  },
+  first_contact: {
+    label: { es: 'Primer contacto', en: 'First Contact' },
+    accent: '#f97316',
+    accentSoft: 'rgba(249, 115, 22, 0.14)',
+    border: 'rgba(249, 115, 22, 0.45)',
   },
   contacted: {
     label: { es: 'Contactado', en: 'Contacted' },
