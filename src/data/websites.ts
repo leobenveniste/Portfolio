@@ -1,12 +1,92 @@
+export type WebsiteStatus =
+  | 'selected'
+  | 'building'
+  | 'demo_ready'
+  | 'contacted'
+  | 'negotiating'
+  | 'sold'
+  | 'delivered'
+  | 'paused';
+
 export interface WebsiteShowcaseItem {
   id: string;
   company: string;
   location: string;
   logoUrl: string;
-  status: 'demo' | 'live';
+  status: WebsiteStatus;
   originalUrl?: string;
   demoUrl: string;
 }
+
+export const WEBSITE_STATUS_LIST: WebsiteStatus[] = [
+  'selected',
+  'building',
+  'demo_ready',
+  'contacted',
+  'negotiating',
+  'sold',
+  'delivered',
+  'paused',
+];
+
+export const WEBSITE_STATUS_META: Record<
+  WebsiteStatus,
+  {
+    label: { es: string; en: string };
+    accent: string;
+    accentSoft: string;
+    border: string;
+  }
+> = {
+  selected: {
+    label: { es: 'Elegido', en: 'Selected' },
+    accent: '#64748b',
+    accentSoft: 'rgba(100, 116, 139, 0.14)',
+    border: 'rgba(100, 116, 139, 0.45)',
+  },
+  building: {
+    label: { es: 'Armando demo', en: 'Building Demo' },
+    accent: '#3b82f6',
+    accentSoft: 'rgba(59, 130, 246, 0.14)',
+    border: 'rgba(59, 130, 246, 0.45)',
+  },
+  demo_ready: {
+    label: { es: 'Demo lista', en: 'Demo Ready' },
+    accent: '#06b6d4',
+    accentSoft: 'rgba(6, 182, 212, 0.14)',
+    border: 'rgba(6, 182, 212, 0.45)',
+  },
+  contacted: {
+    label: { es: 'Contactado', en: 'Contacted' },
+    accent: '#f59e0b',
+    accentSoft: 'rgba(245, 158, 11, 0.14)',
+    border: 'rgba(245, 158, 11, 0.45)',
+  },
+  negotiating: {
+    label: { es: 'En negociación', en: 'Negotiating' },
+    accent: '#8b5cf6',
+    accentSoft: 'rgba(139, 92, 246, 0.14)',
+    border: 'rgba(139, 92, 246, 0.45)',
+  },
+  sold: {
+    label: { es: 'Vendido', en: 'Sold' },
+    accent: '#10b981',
+    accentSoft: 'rgba(16, 185, 129, 0.14)',
+    border: 'rgba(16, 185, 129, 0.45)',
+  },
+  delivered: {
+    label: { es: 'Entregado', en: 'Delivered' },
+    accent: '#1ce783',
+    accentSoft: 'rgba(28, 231, 131, 0.16)',
+    border: 'rgba(28, 231, 131, 0.55)',
+  },
+  paused: {
+    label: { es: 'Pausado', en: 'Paused' },
+    accent: '#f43f5e',
+    accentSoft: 'rgba(244, 63, 94, 0.14)',
+    border: 'rgba(244, 63, 94, 0.45)',
+  },
+};
 
 export const WEBSITES_SHOWCASE: WebsiteShowcaseItem[] = [
   {
@@ -14,7 +94,7 @@ export const WEBSITES_SHOWCASE: WebsiteShowcaseItem[] = [
     company: 'Induplast S.A.',
     location: 'Don Torcuato, Buenos Aires',
     logoUrl: '/logos/induplast.png',
-    status: 'demo',
+    status: 'demo_ready',
     originalUrl: 'http://www.induplast.com.ar',
     demoUrl: 'https://induplast-demo.pages.dev',
   },
