@@ -3,7 +3,10 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Globe, MapPin } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { WEBSITES_SHOWCASE } from '../data/websites';
-import { Badge } from './ui';
+
+function formatUrlLabel(url: string): string {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
 
 export const WebsitesView: React.FC = () => {
   const { lang } = useI18n();
@@ -33,46 +36,34 @@ export const WebsitesView: React.FC = () => {
               transition={{ duration: 0.24, delay: idx * 0.05, ease: [0.2, 0, 0, 1] }}
               className="tech-visor p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-brand-neon transition-colors duration-state-change flex flex-col justify-between gap-gutter-lg"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex flex-col gap-3">
-                  <img
-                    src={site.logoUrl}
-                    alt={site.company}
-                    className="h-9 w-auto object-contain object-left"
-                  />
-                  <div>
-                    <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
-                      {site.company}
-                    </h2>
-                    <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      <MapPin className="w-3.5 h-3.5 text-light-primary dark:text-brand-neon shrink-0" aria-hidden="true" />
-                      <span>{site.location}</span>
-                    </p>
-                  </div>
+              <div className="flex flex-col gap-3">
+                <img
+                  src={site.logoUrl}
+                  alt={site.company}
+                  className="h-9 w-auto object-contain object-left"
+                />
+                <div>
+                  <h2 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                    {site.company}
+                  </h2>
+                  <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <MapPin className="w-3.5 h-3.5 text-light-primary dark:text-brand-neon shrink-0" aria-hidden="true" />
+                    <span>{site.location}</span>
+                  </p>
                 </div>
-
-                <Badge variant={site.status === 'live' ? 'accent' : 'status'} dot>
-                  {site.status === 'live'
-                    ? isEs
-                      ? 'EN PRODUCCIÓN'
-                      : 'LIVE'
-                    : isEs
-                      ? 'DEMO CLOUDFLARE'
-                      : 'CLOUDFLARE DEMO'}
-                </Badge>
               </div>
 
-              {/* Links: Demo Cloudflare Pages + Web Original */}
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              {/* Links con la URL visible en el botón (sin divisores internos) */}
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={site.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-light-primary dark:bg-brand-neon text-white dark:text-dark-surface-container-lowest font-mono text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-light-primary dark:bg-brand-neon text-white dark:text-dark-surface-container-lowest font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
                 >
-                  <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isEs ? 'Demo Cloudflare' : 'Cloudflare Demo'}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{formatUrlLabel(site.demoUrl)}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
 
                 {site.originalUrl && (
@@ -80,10 +71,10 @@ export const WebsitesView: React.FC = () => {
                     href={site.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-xs uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-brand-neon transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-xs text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-brand-neon transition-colors"
                   >
-                    <span>{isEs ? 'Web Original' : 'Original Site'}</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{formatUrlLabel(site.originalUrl)}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 )}
               </div>
