@@ -7,7 +7,7 @@ import { PROFILE } from '../data/profile';
 import { LBSeal } from './LBSeal';
 import { IconButton, SegmentedControl } from './ui';
 
-export type AppView = 'cv' | 'portfolio' | 'brand-manual' | 'workshop' | 'projects';
+export type AppView = 'cv' | 'portfolio' | 'brand-manual' | 'workshop' | 'projects' | 'websites';
 
 interface HeaderProps {
   activeView: AppView;
@@ -27,6 +27,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onSelectView }) => {
     { view: 'brand-manual', label: t.nav.brandManual, index: '03' },
     { view: 'workshop', label: 'Workshop', index: '04' },
     { view: 'projects', label: t.nav.board, index: '05' },
+    { view: 'websites', label: 'Websites', index: '06' },
   ];
 
   const externalLinks = [

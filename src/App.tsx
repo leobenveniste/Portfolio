@@ -11,6 +11,7 @@ import { BrandManualView } from './components/BrandManualView';
 import { WorkshopView } from './components/WorkshopView';
 import { ProjectsBoardView } from './components/ProjectsBoardView';
 import { PortfolioView } from './components/PortfolioView';
+import { WebsitesView } from './components/WebsitesView';
 
 function resolveViewFromHash(): AppView {
   if (typeof window === 'undefined') return 'cv';
@@ -18,6 +19,7 @@ function resolveViewFromHash(): AppView {
   if (window.location.hash === '#manual-de-marca') return 'brand-manual';
   if (window.location.hash === '#workshop' || window.location.hash.startsWith('#workshop/')) return 'workshop';
   if (window.location.hash === '#tablero-proyectos') return 'projects';
+  if (window.location.hash === '#websites') return 'websites';
   return 'cv';
 }
 
@@ -53,7 +55,9 @@ const PortfolioContent: React.FC = () => {
             ? '#workshop'
             : nextView === 'projects'
               ? '#tablero-proyectos'
-              : '#cv';
+              : nextView === 'websites'
+                ? '#websites'
+                : '#cv';
 
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, '', targetHash);
@@ -81,6 +85,10 @@ const PortfolioContent: React.FC = () => {
       ) : view === 'projects' ? (
         <main id="tablero-proyectos" className="flex-1 flex flex-col scroll-mt-20">
           <ProjectsBoardView />
+        </main>
+      ) : view === 'websites' ? (
+        <main id="websites" className="flex-1 flex flex-col scroll-mt-20">
+          <WebsitesView />
         </main>
       ) : (
         <main
