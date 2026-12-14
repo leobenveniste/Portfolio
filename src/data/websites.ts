@@ -106,4 +106,13 @@ export const WEBSITES_SHOWCASE: WebsiteShowcaseItem[] = [
     originalUrl: 'http://www.induplast.com.ar',
     demoUrl: 'https://induplast-demo.pages.dev',
   },
+  {
+    id: 'luca-cocinas',
+    company: 'Luca Cocinas',
+    location: 'Av. Libertador 6189, CABA / El Palomar',
+    logoUrl: '/logos/luca-cocinas.svg',
+    status: 'demo_ready',
+    originalUrl: 'https://lucacocinas.com.ar',
+    demoUrl: 'https://luca-cocinas-demo.pages.dev',
+  },
 ];
