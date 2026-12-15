@@ -110,7 +110,7 @@ export const WEBSITES_SHOWCASE: WebsiteShowcaseItem[] = [
     id: 'luca-cocinas',
     company: 'Luca Cocinas',
     location: 'Av. Libertador 6189, CABA / El Palomar',
-    logoUrl: '/logos/luca-cocinas.svg',
+    logoUrl: '/logos/luca-cocinas.png',
     status: 'demo_ready',
     originalUrl: 'https://lucacocinas.com.ar',
     demoUrl: 'https://luca-cocinas-demo.pages.dev',
